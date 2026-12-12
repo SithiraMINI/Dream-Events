@@ -113,6 +113,20 @@ page: home
         </div>
       </section>
 
+      <!-- UPCOMING EVENTS (filled in from the database; hidden when there are none) -->
+      <section class="section" id="upcoming" hidden>
+        <div class="shell">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">What's on</p>
+              <h2>Coming up <em>next.</em></h2>
+            </div>
+            <p class="lead reveal d1">Our next public events. Get your tickets online and keep them on your phone. <a class="text-link" href="/events">All events ↗</a></p>
+          </div>
+          <div class="post-grid" data-upcoming></div>
+        </div>
+      </section>
+
       <!-- SERVICES -->
       <section class="section" id="services">
         <div class="shell">
@@ -331,6 +345,56 @@ page: home
               <h3>Make it happen</h3>
               <p>Our team keeps every moving part in motion, so you can be present for the moments you planned.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAN WITH US: online tools -->
+      <section class="section" id="tools">
+        <div class="shell">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">Plan with us</p>
+              <h2>Everything you need, <br /><em>in one place.</em></h2>
+            </div>
+            <p class="lead reveal d1">Free tools to plan your event, whether or not you book us, and a private account to follow every step when you do.</p>
+          </div>
+          <div class="tools-grid">
+            <a class="tool-card glass tilt reveal" data-tilt="6" href="/book"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4" /></svg></span><h3>Check a date</h3><p>See availability and send a request in three minutes.</p><span class="more">Book an event →</span></a>
+            <a class="tool-card glass tilt reveal d1" data-tilt="6" href="/planner"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" /></svg></span><h3>Planning checklist</h3><p>Every step from the first idea to the big day, in order.</p><span class="more">Open the planner →</span></a>
+            <a class="tool-card glass tilt reveal d2" data-tilt="6" href="/invitations"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></span><h3>Online invitations</h3><p>Beautiful invitations with RSVPs and meal choices.</p><span class="more">Create one free →</span></a>
+            <a class="tool-card glass tilt reveal d3" data-tilt="6" href="/venues"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg></span><h3>Venues &amp; partners</h3><p>Places and people we know and trust.</p><span class="more">Explore →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWS (filled in from the database; hidden when there are none) -->
+      <section class="section pt-0" id="reviews-strip" hidden>
+        <div class="shell">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">Kind words</p>
+              <h2>Loved by <em>the people we celebrate with.</em></h2>
+            </div>
+            <p class="lead reveal d1" data-review-summary></p>
+          </div>
+          <div class="review-rail" data-reviews></div>
+          <p><a class="text-link" href="/reviews">Read all reviews ↗</a></p>
+        </div>
+      </section>
+
+      <!-- LATEST IDEAS -->
+      <section class="section pt-0" id="ideas">
+        <div class="shell">
+          <div class="section-head">
+            <div class="reveal">
+              <p class="eyebrow">Ideas &amp; inspiration</p>
+              <h2>Plan it <em>beautifully.</em></h2>
+            </div>
+            <p class="lead reveal d1">Guides from our team on weddings, venues, budgets and more. <a class="text-link" href="/blog">All guides ↗</a></p>
+          </div>
+          <div class="post-grid">
+            <!--@blog-latest-->
           </div>
         </div>
       </section>

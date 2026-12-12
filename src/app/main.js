@@ -18,7 +18,7 @@ welcome();
   try {
     mod = await import(`./pages/${page}.js`);
   } catch (err) {
-    if (!/Unknown variable dynamic import|Failed to fetch dynamically/.test(String(err))) console.error(err);
+    if (!/Unknown variable dynamic import|Module not found in bundle|Failed to fetch dynamically/.test(String(err))) console.error(err);
     return;
   }
   try {

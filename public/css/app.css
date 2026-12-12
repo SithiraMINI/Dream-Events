@@ -680,3 +680,5 @@
   .phase { break-inside: avoid; }
   .planner-layout { grid-template-columns: 1fr; }
 }
+.invite-card .inv-title, .invite-card h1, .invite-card b, .invite-card p { color: var(--i-ink); }
+.invite-card .inv-kicker { color: var(--i-accent); }

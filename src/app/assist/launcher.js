@@ -11,7 +11,11 @@ export function initAssistant() {
     panel.hidden = false;
     wrap.classList.add("is-open");
     fab.setAttribute("aria-expanded", "true");
-    loaded ??= import("./assistant.js").then((m) => m.start(wrap));
+    loaded ??= import("./assistant.js").then((m) => {
+      const api = m.start(wrap);
+      wrap.dataset.ready = "1";
+      return api;
+    });
     const api = await loaded;
     if (question) api.ask(question);
     $("#assist-input", wrap)?.focus();
@@ -23,6 +27,16 @@ export function initAssistant() {
     fab.focus();
   };
   fab.addEventListener("click", () => (panel.hidden ? open() : close()));
+  // Until the assistant has loaded, hold on to anything typed instead of letting the form submit.
+  const form = $(".assist-form", wrap);
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (wrap.dataset.ready) return;
+    const input = $("#assist-input", wrap);
+    const q = input.value;
+    input.value = "";
+    open(q);
+  });
   $(".assist-close", wrap)?.addEventListener("click", close);
   document.addEventListener("keydown", (e) => e.key === "Escape" && !panel.hidden && close());
   // Any element can open the assistant: <button data-ask="Do you do weddings?">
