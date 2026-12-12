@@ -10,7 +10,7 @@ export default async function tickets() {
   const client = await db();
   const empty = () => {
     root.textContent = "";
-    root.append(h("div", { class: "empty glass" }, h("h3", {}, t("Tickets not found")), h("p", {}, t("Open the link from your confirmation, or sign in to your account to see all your tickets.")), h("a", { class: "button", href: url("/portal#tickets") }, t("My account"))));
+    root.append(h("div", { class: "empty glass" }, h("h1", {}, t("Tickets not found")), h("p", {}, t("Open the link from your confirmation, or sign in to your account to see all your tickets.")), h("a", { class: "button", href: url("/portal#tickets") }, t("My account"))));
   };
   if (!client || !qs("o") || !qs("k")) return empty();
   const { data, error } = await client.rpc("get_ticket_order", { p_order: qs("o"), p_token: qs("k") });

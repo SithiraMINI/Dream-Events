@@ -12,7 +12,7 @@ export default async function event() {
   const client = await db();
   const notFound = () => {
     root.textContent = "";
-    root.append(h("div", { class: "empty glass", style: "margin-top:2rem" }, h("h3", {}, t("Event not found")), h("p", {}, t("It may have moved or finished. See what's coming up next.")), h("a", { class: "button", href: url("/events") }, t("All events"))));
+    root.append(h("div", { class: "empty glass", style: "margin-top:2rem" }, h("h1", {}, t("Event not found")), h("p", {}, t("It may have moved or finished. See what's coming up next.")), h("a", { class: "button", href: url("/events") }, t("All events"))));
   };
   if (!client || !slug) return notFound();
   const { data: ev } = await client.from("events").select("*, ticket_types(*)").eq("slug", slug).neq("status", "draft").maybeSingle();

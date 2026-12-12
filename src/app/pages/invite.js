@@ -12,7 +12,7 @@ export default async function invite() {
   const client = await db();
   const missing = () => {
     root.textContent = "";
-    root.append(h("div", { class: "empty glass" }, h("h3", {}, t("Invitation not found")), h("p", {}, t("Please check the link with the person who sent it."))));
+    root.append(h("div", { class: "empty glass" }, h("h1", {}, t("Invitation not found")), h("p", {}, t("Please check the link with the person who sent it."))));
   };
   if (!client || !/^[a-z0-9-]{4,40}$/.test(slug)) return missing();
   const { data: inv } = await client.from("invitations").select("*").eq("slug", slug).maybeSingle();

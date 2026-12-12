@@ -96,6 +96,8 @@ export default async function book() {
       const r = form.querySelector(`input[name=event_type][value="${type}"]`);
       if (r) r.checked = true;
     }
+    // "Let's talk" asks for something made to measure: don't keep a package from an old draft
+    if (pkg === "custom") pkgSelect.value = "";
     filterPackages();
     showPicked();
   };

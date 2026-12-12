@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/((?!pitch-deck\\.html$).*)",
+      "source": "/((?!pitch-deck).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/pitch-deck.html",
+      "source": "/pitch-deck(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

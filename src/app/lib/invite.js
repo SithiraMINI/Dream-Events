@@ -6,7 +6,7 @@ export const THEMES = { pearl: "Pearl", lagoon: "Lagoon", twilight: "Twilight", 
 export const KINDS = { wedding: "We're getting married", engagement: "We're engaged", birthday: "Birthday celebration", corporate: "You're invited", party: "Let's celebrate", other: "You're invited" };
 
 /** The invitation card itself (used by the builder preview and the public page). */
-export function inviteCard(inv) {
+export function inviteCard(inv, { heading = "h1" } = {}) {
   const when = inv.starts_at ? new Date(inv.starts_at) : null;
   return h(
     "article",
@@ -14,7 +14,7 @@ export function inviteCard(inv) {
     h("div", { class: "inv-wings", "aria-hidden": "true" }, h("span"), h("span"), h("span")),
     inv.cover ? h("img", { src: mediaUrl(inv.cover), alt: "", style: "width:100%;max-height:260px;object-fit:cover;border-radius:18px;margin-bottom:1.4rem;position:relative" }) : h("img", { class: "inv-mark", src: "/assets/brand/logo-mark.webp", alt: "" }),
     h("p", { class: "inv-kicker" }, t(KINDS[inv.kind] || KINDS.other)),
-    h("h1", { class: "inv-title" }, inv.title || t("Your title here")),
+    h(heading, { class: "inv-title" }, inv.title || t("Your title here")),
     inv.hosts ? h("p", { class: "inv-host" }, inv.hosts) : null,
     h(
       "div",

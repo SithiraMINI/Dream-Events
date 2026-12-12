@@ -38,7 +38,7 @@ async function start() {
   if (!user) {
     const wrap = h("div", { class: "invite-builder" });
     const authHost = h("div");
-    wrap.append(authHost, h("div", {}, inviteCard({ kind: "wedding", title: "Amaya & Nuwan", hosts: t("Together with their families"), starts_at: new Date(Date.now() + 120 * 86400000).toISOString(), venue: "Matara", theme: "lagoon", message: t("We would love you to celebrate with us.") })));
+    wrap.append(authHost, h("div", {}, inviteCard({ kind: "wedding", title: "Amaya & Nuwan", hosts: t("Together with their families"), starts_at: new Date(Date.now() + 120 * 86400000).toISOString(), venue: "Matara", theme: "lagoon", message: t("We would love you to celebrate with us.") }, { heading: "p" })));
     host.textContent = "";
     host.append(wrap);
     renderAuth(authHost, { title: t("Sign in to start"), intro: t("A free account keeps your invitations and replies safe, and lets you edit them any time."), onSignedIn: start });
@@ -72,7 +72,7 @@ function editor(inv) {
   const read = () => ({ ...values, ...readFields(form, fields), theme: form.elements.theme.value, published: published.checked });
   const paint = () => {
     preview.textContent = "";
-    preview.append(h("p", { class: "pkg-tier", style: "text-align:center" }, t("Live preview")), inviteCard(read()));
+    preview.append(h("p", { class: "pkg-tier", style: "text-align:center" }, t("Live preview")), inviteCard(read(), { heading: "p" }));
   };
   form.addEventListener("input", paint);
   form.addEventListener("change", paint);

@@ -318,7 +318,7 @@
 }
 .empty img { width: 84px; margin: 0 auto 1rem; opacity: 0.85; }
 .empty h3 { margin-bottom: 0.5rem; }
-.empty h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.08; margin-bottom: 0.5rem; }
+.empty h1, .empty h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.08; margin-bottom: 0.5rem; }
 .empty p { color: var(--muted); max-width: 32rem; margin: 0 auto 1rem; }
 .skeleton { border-radius: var(--radius); min-height: 220px; background: linear-gradient(100deg, rgba(255, 255, 255, 0.5) 30%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.5) 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }

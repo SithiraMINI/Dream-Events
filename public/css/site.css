@@ -594,7 +594,9 @@ p {
 .welcome-done:not(.welcome-quick) .site-header {
   animation: welcomeHeader 1.3s 0.35s var(--ease) backwards;
 }
-html {
+/* keep the page width steady when content loads (not during the full-screen welcome,
+   where an empty scrollbar strip would show down the right edge) */
+html:not(.is-welcoming) {
   scrollbar-gutter: stable;
 }
 .is-welcoming body {
