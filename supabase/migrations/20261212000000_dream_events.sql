@@ -82,7 +82,9 @@ security definer
 set search_path = public
 as $$
 begin
-  if new.role is distinct from old.role and coalesce(auth.role(), '') <> 'service_role' and not public.is_admin() then
+  -- Signed-in people can't promote themselves; only an admin can change roles.
+  -- Direct database access (the Supabase SQL editor, the service key) has no user and is allowed.
+  if new.role is distinct from old.role and auth.uid() is not null and not public.is_admin() then
     raise exception 'not allowed to change role';
   end if;
   return new;
