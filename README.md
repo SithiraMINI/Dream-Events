@@ -63,17 +63,29 @@ npm run build
 - **Flythrough photos:** change each chapter's `data-photos` list. No rebuild needed.
 - **Add a photo:** add it to `assets/photos/` (as `-sm`, `-md` and `-lg` versions) and to `js/photos.js`.
 
-## Deploy
+## Deploy (Vercel)
 
-**Vercel:** `vercel.json` publishes `public/` with security headers. Run `vercel` from the project root, then `vercel --prod`.
+The site is hosted on Vercel. `vercel.json` sets everything up: Vercel runs `npm ci` and `npm run build` (which rebuilds `public/js/scene.js` from `src/`), then publishes `public/` with security headers, cache rules and the custom 404 page.
 
-**Firebase Hosting:** `firebase.json` is ready to use:
+**First time (from the Vercel website):**
+
+1. Sign in at vercel.com with GitHub.
+2. **Add New → Project**, then import `SithiraMINI/dream-events`.
+3. Leave every setting as it is (Framework Preset "Other"; `vercel.json` fills in the rest) and click **Deploy**.
+
+After that, every push to `main` goes live automatically, and every other branch or pull request gets its own preview link.
+
+**From the command line (optional):**
 
 ```bash
-firebase deploy --only hosting --project YOUR_PROJECT_ID
+npx vercel
 ```
 
-**GitHub Pages / Netlify / any static host:** publish the `public/` folder.
+```bash
+npx vercel --prod
+```
+
+To use your own domain, open the project on Vercel, go to **Settings → Domains**, and follow the DNS steps it shows.
 
 ## Credits
 
