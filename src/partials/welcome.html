@@ -1,9 +1,27 @@
+<div class="welcome-veil" aria-hidden="true"></div>
 <div class="welcome" data-welcome role="status" aria-label="Welcome to Dream Events">
+  <div class="welcome-halo" aria-hidden="true">
+    <svg class="welcome-ring" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="wr-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e7c07a" />
+          <stop offset="0.5" stop-color="#7fd1c7" />
+          <stop offset="1" stop-color="#4f8fc0" />
+        </linearGradient>
+      </defs>
+      <circle class="r1" cx="100" cy="100" r="94" pathLength="1" />
+      <circle class="r2" cx="100" cy="100" r="82" pathLength="1" />
+      <circle class="r3" cx="100" cy="100" r="70" pathLength="1" />
+    </svg>
+    <span class="welcome-flash"></span>
+    <span class="welcome-wave"></span>
+  </div>
   <div class="welcome-inner">
     <img class="welcome-mark" src="/assets/brand/logo-mark.png" alt="" width="441" height="254" />
     <p class="welcome-name" translate="no"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span><span class="sp"> </span><span>E</span><span>V</span><span>E</span><span>N</span><span>T</span><span>S</span></p>
-    <p class="welcome-tag">Where beautiful moments take flight</p>
+    <p class="welcome-tag" data-split-words>Where beautiful moments take flight</p>
     <div class="welcome-line" aria-hidden="true"><span></span></div>
+    <button class="welcome-enter" type="button" data-welcome-enter><span>Enter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
   </div>
-  <button class="welcome-skip" type="button">Enter</button>
+  <button class="welcome-skip" type="button">Skip intro</button>
 </div>

@@ -2,11 +2,13 @@
 import "./core/ui.js";
 import "./core/lightbox.js";
 import { welcome } from "./core/welcome.js";
+import { initMotion } from "./core/motion.js";
 import { bindLeadForms } from "./core/leads.js";
 import { loadLanguage } from "./i18n.js";
 import { initAssistant } from "./assist/launcher.js";
 
 welcome();
+initMotion();
 
 (async () => {
   await loadLanguage();

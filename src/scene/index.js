@@ -115,8 +115,8 @@ function start() {
   let swarmT0 = -1;
   let released = !isHome || reduceMotion;
   if (isHome && !reduceMotion) {
-    swarm0 = new Swarm({ count: lowPower ? 150 : 300, ambient: lowPower ? 8 : 16, quick: root.classList.contains("welcome-quick") });
-    scene.add(swarm0.mesh);
+    swarm0 = new Swarm({ count: lowPower ? 170 : 320, ambient: lowPower ? 8 : 16, quick: root.classList.contains("welcome-quick"), pixelRatio, dust: lowPower ? 900 : 1800 });
+    swarm0.objects.forEach((o) => scene.add(o));
     swarm0.init("/assets/brand/logo-mark.png").then(() => {
       layoutSwarm();
       root.classList.add("swarm-on");
@@ -249,6 +249,10 @@ function start() {
     camera.updateMatrixWorld();
     swarm0.layout(center, width, camera);
     if (swarmT0 < 0) swarmT0 = t;
+    // tell the welcome overlay where the logo sits on screen
+    const sc = center.clone().project(camera);
+    root.style.setProperty("--logo-y", `${((1 - sc.y) / 2) * 100}vh`);
+    root.style.setProperty("--logo-w", `${(width / (hw * 2)) * 100}vw`);
   }
 
   function measureDom() {
@@ -544,6 +548,8 @@ function start() {
     if (swarm0 && swarm0.ready && swarmT0 >= 0) {
       const st = t - swarmT0;
       pointer.active = !swarm0.released && Math.abs(mouse.tx) < 1 && pointerSeen;
+      pointer.nx = pointerSeen ? mouse.x : 0;
+      pointer.ny = pointerSeen ? mouse.y : 0;
       if (pointer.active) {
         raycaster.setFromCamera(ndc, camera);
         const k = (swarm0.layoutInfo.center.z - raycaster.ray.origin.z) / raycaster.ray.direction.z;
