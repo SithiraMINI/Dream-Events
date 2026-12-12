@@ -1,0 +1,44 @@
+---
+title: Event planning checklist | Dream Events
+description: A free, interactive event planning checklist for weddings, corporate events, parties and concerts. Set your date and see exactly what to do and when.
+image: /assets/photos/a-19-lg.webp
+scene: ambient
+nav: plan
+page: planner
+---
+<main id="main" class="page">
+  <section class="page-hero page-hero-compact">
+    <div class="shell">
+      <p class="eyebrow reveal">Free planning checklist</p>
+      <h1 class="reveal d1">Every step, <em>in the right order.</em></h1>
+      <p class="lead reveal d2">Pick your event and date. We'll lay out what to do and when, from the first idea to the day itself. Your list saves on this device.</p>
+    </div>
+  </section>
+  <section class="section pt-0">
+    <div class="shell planner-layout">
+      <aside class="planner-side glass">
+        <div class="progress-ring" id="planner-ring" style="--v:0"><b>0%</b></div>
+        <p class="center-text muted" id="planner-count" style="text-align:center"></p>
+        <label class="field"><span>Type of event</span>
+          <select name="template" id="planner-template">
+            <option value="wedding">Wedding</option>
+            <option value="corporate">Corporate event</option>
+            <option value="party">Birthday or private party</option>
+            <option value="concert">Concert or festival</option>
+          </select>
+        </label>
+        <label class="field"><span>Event date</span><input type="date" id="planner-date" /></label>
+        <p class="cal-picked" id="planner-days" style="margin:0 0 1rem"></p>
+        <div class="actions no-print" style="margin-top:0">
+          <button class="button button-sm" type="button" id="planner-print">Print or save PDF</button>
+          <button class="button button-ghost button-sm" type="button" id="planner-share">Share</button>
+          <button class="button button-ghost button-sm" type="button" id="planner-reset">Start over</button>
+        </div>
+        <hr class="hairline" />
+        <p class="muted" style="font-size:.92rem">Want us to take the whole list off your hands?</p>
+        <a class="button button-ghost" href="/book">Plan it with Dream Events <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div id="planner-phases" aria-live="polite"></div>
+    </div>
+  </section>
+</main>

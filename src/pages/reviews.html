@@ -1,0 +1,67 @@
+---
+title: Reviews | Dream Events
+description: What clients and guests say about Dream Events, and how to share your own experience.
+image: /assets/photos/a-07-lg.webp
+scene: ambient
+nav: reviews
+page: reviews
+---
+<main id="main" class="page">
+  <section class="page-hero page-hero-compact">
+    <div class="shell">
+      <p class="eyebrow reveal">Kind words</p>
+      <h1 class="reveal d1">In their <em>own words.</em></h1>
+      <p class="lead reveal d2">Every review here comes from a real client or guest and is checked by our team before it appears.</p>
+    </div>
+  </section>
+  <section class="section pt-0">
+    <div class="shell">
+      <div class="review-summary glass" id="review-summary" hidden></div>
+      <div class="grid-3" id="review-list" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      <div class="empty glass" id="review-empty" hidden>
+        <img src="/assets/brand/logo-mark.png" alt="" width="441" height="254" />
+        <h3>Be the first to leave a review</h3>
+        <p>Came to Mihiraviye, Colours of Love, or worked with us on your event? We'd love to hear how it felt.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section pt-0" id="write">
+    <div class="shell">
+      <div class="split">
+        <form class="panel-card glass" id="review-form" novalidate>
+          <p class="eyebrow">Share your experience</p>
+          <h2 style="font-size:clamp(2.2rem,4vw,3rem)">Write a review</h2>
+          <fieldset class="field" style="border:0;padding:0;margin:0 0 1rem">
+            <legend style="font-size:.85rem;font-weight:700;color:var(--ink-2);margin-bottom:.4rem">Your rating</legend>
+            <div class="star-input">
+              <input type="radio" name="rating" id="r5" value="5" required /><label for="r5" title="5 stars">★</label>
+              <input type="radio" name="rating" id="r4" value="4" /><label for="r4" title="4 stars">★</label>
+              <input type="radio" name="rating" id="r3" value="3" /><label for="r3" title="3 stars">★</label>
+              <input type="radio" name="rating" id="r2" value="2" /><label for="r2" title="2 stars">★</label>
+              <input type="radio" name="rating" id="r1" value="1" /><label for="r1" title="1 star">★</label>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <label class="field"><span>Your name</span><input name="name" required minlength="2" maxlength="80" autocomplete="name" /></label>
+            <label class="field"><span>Which event?</span><input name="event_name" maxlength="120" placeholder="e.g. Mihiraviye 2025, our wedding" /></label>
+          </div>
+          <label class="field"><span>Your review</span><textarea name="body" required minlength="10" maxlength="1500" rows="5" placeholder="What did you love? What made it special?"></textarea></label>
+          <p class="form-status" role="status" hidden></p>
+          <div class="form-actions"><button class="button" type="submit">Send my review</button></div>
+          <p class="form-note">Reviews appear after a quick check by our team. We only publish your first name and the event.</p>
+        </form>
+        <aside class="panel-card glass">
+          <div id="google-review" hidden>
+            <h3>Also on Google</h3>
+            <p class="muted">A Google review helps other families and companies find us. It takes a minute.</p>
+            <a class="button" target="_blank" rel="noopener noreferrer">Review us on Google <span aria-hidden="true">↗</span></a>
+            <hr class="hairline" />
+          </div>
+          <h3>Planning something?</h3>
+          <p class="muted">Tell us about your event and we'll come back with ideas and a quote.</p>
+          <a class="button button-ghost" href="/book">Book an event <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>

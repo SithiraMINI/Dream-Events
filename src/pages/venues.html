@@ -1,0 +1,63 @@
+---
+title: Venues & partners | Dream Events
+description: Event venues and trusted partners we work with across Sri Lanka's Southern Province and beyond: hotels, beaches, halls, photographers, caterers and production crews.
+image: /assets/photos/a-20-lg.webp
+scene: ambient
+nav: plan
+page: venues
+---
+<main id="main" class="page">
+  <section class="page-hero page-hero-compact">
+    <div class="shell">
+      <p class="eyebrow reveal">Venues &amp; partners</p>
+      <h1 class="reveal d1">The right place. <em>The right people.</em></h1>
+      <p class="lead reveal d2">Venues we know well and partners we trust. Every place and supplier here is one we've worked with or checked ourselves.</p>
+    </div>
+  </section>
+  <section class="section pt-0">
+    <div class="shell">
+      <div class="filter-bar">
+        <div class="tabs" role="tablist" aria-label="Show">
+          <button type="button" role="tab" aria-selected="true" data-kind="venue">Venues</button>
+          <button type="button" role="tab" aria-selected="false" data-kind="partner">Partners</button>
+        </div>
+        <div class="actions" style="margin:0">
+          <select class="select" id="venue-area" aria-label="Area"><option value="">All areas</option></select>
+          <input class="search-input" type="search" id="venue-search" placeholder="Search by name or style" aria-label="Search" />
+        </div>
+      </div>
+      <div class="venue-layout">
+        <div class="venue-list" id="venue-list" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div class="venue-map" id="venue-map">
+          <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Matara%2C%20Sri%20Lanka&amp;z=10&amp;output=embed"></iframe>
+        </div>
+      </div>
+      <div class="empty glass" id="venue-empty" hidden>
+        <img src="/assets/brand/logo-mark.png" alt="" width="441" height="254" />
+        <h3>Our directory is growing</h3>
+        <p>We're adding the venues and partners we work with. Tell us about your event and we'll suggest places and people that fit it.</p>
+        <a class="button" href="/book">Get venue suggestions</a>
+      </div>
+    </div>
+  </section>
+  <section class="section pt-0">
+    <div class="shell">
+      <div class="partner glass reveal">
+        <div>
+          <p class="eyebrow">For venues &amp; suppliers</p>
+          <h2>Work <em>with us.</em></h2>
+          <p class="lead mt-1">Photographers, caterers, decorators, sound and light crews, venues: if you care about quality as much as we do, let's talk.</p>
+        </div>
+        <form class="stack-sm" data-lead-form="partner" data-lead-context="Partner application" novalidate>
+          <label class="field"><span>Your name or business</span><input name="name" required maxlength="120" autocomplete="organization" /></label>
+          <div class="field-row">
+            <label class="field"><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" /></label>
+          </div>
+          <p class="form-status" role="status" hidden></p>
+          <button class="button" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
