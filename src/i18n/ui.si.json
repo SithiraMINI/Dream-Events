@@ -623,5 +623,7 @@
  "Event day": "උත්සව දිනය",
  "I'm not sure about that one. Our team can answer you directly:": "ඒ ගැන මට විශ්වාස නැහැ. අපේ කණ්ඩායමට ඔබට කෙලින්ම පිළිතුරු දිය හැක:",
  "I didn't quite catch that. Try asking about booking, prices, packages, weddings, tickets or invitations, or talk to our team.": "මට එය හරියට තේරුණේ නැහැ. වෙන්කිරීම්, මිල, පැකේජ, විවාහ, ප්‍රවේශ පත්‍ර හෝ ආරාධනා ගැන අහන්න, නැතහොත් අපේ කණ්ඩායම සමඟ කතා කරන්න.",
- "Hello! I'm the Dream Events assistant. Ask me anything about planning your event, or pick a topic below.": "ආයුබෝවන්! මම Dream Events සහායකයා. ඔබේ උත්සවය සැලසුම් කිරීම ගැන ඕනෑම දෙයක් අහන්න, නැතහොත් පහතින් මාතෘකාවක් තෝරන්න."
+ "Hello! I'm the Dream Events assistant. Ask me anything about planning your event, or pick a topic below.": "ආයුබෝවන්! මම Dream Events සහායකයා. ඔබේ උත්සවය සැලසුම් කිරීම ගැන ඕනෑම දෙයක් අහන්න, නැතහොත් පහතින් මාතෘකාවක් තෝරන්න.",
+ "Prefer a bank transfer?": "බැංකු මාරුවක් කැමතිද?",
+ "Use {ref} as the reference, then send us the slip on WhatsApp.": "යොමුව ලෙස {ref} භාවිත කර, පසුව රිසිට්පත WhatsApp හරහා අපට එවන්න."
 }

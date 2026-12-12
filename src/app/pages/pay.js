@@ -3,7 +3,7 @@ import { $, h, qs, setBusy } from "../core/dom.js";
 import { EVENT_TYPES, PACKAGES } from "../data/catalog.js";
 import { db } from "../lib/db.js";
 import { paymentsOn, startCheckout } from "../lib/payhere.js";
-import { url, waLink } from "../config.js";
+import { CONFIG, url, waLink } from "../config.js";
 import { formatDate, money, t } from "../i18n.js";
 
 export default async function pay() {
@@ -64,6 +64,12 @@ export default async function pay() {
     paymentsOn() ? btn : h("p", { class: "form-status" }, t("Online card payments are being set up. Please contact us to pay by bank transfer.")),
     status,
     h("p", { class: "form-note", style: "margin-top:1rem" }, t("You'll pay on PayHere's secure page. We never see or store your card details.")),
-    h("div", { class: "pay-logos", "aria-label": t("Ways to pay") }, ["Visa", "Mastercard", "Amex", "eZ Cash", "mCash", "Bank apps"].map((x) => h("span", { translate: "no" }, x)))
+    h("div", { class: "pay-logos", "aria-label": t("Ways to pay") }, ["Visa", "Mastercard", "Amex", "eZ Cash", "mCash", "Bank apps"].map((x) => h("span", { translate: "no" }, x))),
+    CONFIG.bank
+      ? h("details", { class: "bank-details", style: "margin-top:1.2rem" },
+          h("summary", {}, t("Prefer a bank transfer?")),
+          h("p", { class: "form-note", style: "white-space:pre-line;margin:.6rem 0" }, CONFIG.bank),
+          h("p", { class: "form-note" }, t("Use {ref} as the reference, then send us the slip on WhatsApp.", { ref: b.ref })))
+      : null
   );
 }

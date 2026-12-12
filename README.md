@@ -12,7 +12,16 @@ The site is light blue and white in the brand's teal-to-navy colours, and it is 
   - flip cards for the package categories
   - a brand film that untilts in 3D as you scroll
   - a parallax photo stack
-- **Inner pages:** Our story, Packages, Investors & sponsors, Reservation (prepares an email or WhatsApp message) and 404. All of them use the same ambient 3D scene, with a butterfly beside each page hero.
+- **Event-company platform** (needs the free Supabase setup in [SETUP.md](SETUP.md)):
+  - booking wizard with an availability calendar
+  - My account for clients: booking status, plan, proposal, payments, documents, messages with the team, tickets and invitations
+  - team dashboard: bookings, calendar, enquiries, events and tickets, door check-in by QR, reviews, venues, payments, team roles
+  - PayHere deposits, balances and ticket sales, with QR tickets
+  - online invitations with RSVPs and meal choices
+  - reviews (checked by the team before they appear) and the venues & partners directory
+- **Without any setup:** case studies, blog, FAQ, planning checklist, chat assistant (answers common questions and takes call-back requests) and WhatsApp buttons.
+- **Three languages:** English, Sinhala (`/si/`) and Tamil (`/ta/`).
+- **Welcome screen:** a swarm of butterflies gathers into the Dream Events logo.
 
 Accessibility and performance:
 
@@ -24,68 +33,41 @@ Accessibility and performance:
 ## Project layout
 
 ```
-public/                 ← everything that gets deployed
-  index.html            home (3D hero, flythrough, services, film, gallery, packages, about, contact)
-  story.html  packages.html  investor-relations.html  reservation.html  404.html
-  pitch-deck.html       investor / Ventra IIT pitch deck (styles compiled locally)
-  css/site.css          design system and all components
-  js/main.js            UI: loader, nav, reveals, tilt, gallery, lightbox, film, reservation form
-  js/photos.js          photo library (titles, categories, alt text)
-  js/scene.js           bundled 3D scene (built from src/scene, do not edit by hand)
-  assets/photos/        50 event photos in 3 sizes (-sm / -md / -lg .webp)
-  assets/brand/         logo cut-outs and icons
-  assets/film/          compressed brand film (6 MB, was 50 MB) and stills
-  assets/fonts/         Cormorant Garamond + Manrope (self-hosted)
-src/scene/              3D source: butterflies, photo cards, lanterns, beams, colour clouds, camera
+src/pages/              one HTML file per page (front matter at the top: title, description, scene, script)
+src/layout/ src/partials/  shared page frame, header, footer, chat, welcome screen
+src/content/blog/       blog posts in Markdown
+src/app/                browser code: booking, account, dashboard, payments, planner, invitations, assistant
+src/scene/              3D scene: butterflies, photo cards, lanterns, stage beams, colour clouds
+src/i18n/               Sinhala and Tamil text (si.json / ta.json for pages, ui.*.json for messages)
+public/                 CSS, photos, logo, film, fonts (copied as they are)
+api/payhere/            Vercel functions that start and confirm PayHere payments
+supabase/migrations/    the database: tables, security rules, functions
+scripts/build.mjs       builds everything into dist/ (all three languages)
+tests/db.test.mjs       database security checks
 ```
 
 ## Run it locally
-
-```bash
-cd public && python3 -m http.server 8080
-```
-
-Then open http://localhost:8080.
-
-## Change the 3D scene
-
-The 3D code lives in `src/scene/` and is bundled into `public/js/scene.js`:
 
 ```bash
 npm install
 ```
 
 ```bash
-npm run build
+npm start
 ```
 
-- **Hero photos:** change the `data-photos` list on `<section id="hero">` in `index.html`.
-- **Flythrough photos:** change each chapter's `data-photos` list. No rebuild needed.
-- **Add a photo:** add it to `assets/photos/` (as `-sm`, `-md` and `-lg` versions) and to `js/photos.js`.
+Then open http://localhost:8090. For the database, payments and the rest, see [SETUP.md](SETUP.md).
+
+## Change things
+
+- **Text on a page:** edit the file in `src/pages/`. Then add the Sinhala and Tamil versions to `src/i18n/si.json` and `ta.json` (the build lists anything missing in `dist/_i18n-missing.json`).
+- **A blog post:** add a Markdown file to `src/content/blog/` (copy the top of an existing one).
+- **Events, venues, reviews, bookings:** use the team dashboard at `/admin`. No code needed.
+- **Photos:** add them to `public/assets/photos/` (as `-sm`, `-md` and `-lg` .webp) and to `src/app/photos.js`.
 
 ## Deploy (Vercel)
 
-The site is hosted on Vercel. `vercel.json` sets everything up: Vercel runs `npm ci` and `npm run build` (which rebuilds `public/js/scene.js` from `src/`), then publishes `public/` with security headers, cache rules and the custom 404 page.
-
-**First time (from the Vercel website):**
-
-1. Sign in at vercel.com with GitHub.
-2. **Add New → Project**, then import `SithiraMINI/dream-events`.
-3. Leave every setting as it is (Framework Preset "Other"; `vercel.json` fills in the rest) and click **Deploy**.
-
-After that, every push to `main` goes live automatically, and every other branch or pull request gets its own preview link.
-
-**From the command line (optional):**
-
-```bash
-npx vercel
-```
-
-```bash
-npx vercel --prod
-```
-
-To use your own domain, open the project on Vercel, go to **Settings → Domains**, and follow the DNS steps it shows.
+`vercel.json` sets everything up: Vercel runs `npm ci` and `npm run build`, then publishes `dist/` with security headers, cache rules and the 404 page. Every push to `main` goes live; every other branch gets a preview link. The settings and keys to add are in [SETUP.md](SETUP.md#2-vercel-the-live-website).
 
 ## Credits
 

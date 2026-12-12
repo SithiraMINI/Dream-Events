@@ -690,3 +690,4 @@
 /* Long option labels (Sinhala/Tamil) must not stretch a form wider than its card. */
 select, input, textarea { max-width: 100%; min-width: 0; }
 .planner-side select, .planner-side input { width: 100%; }
+.footer-cols a[href^="mailto:"] { overflow-wrap: anywhere; }
