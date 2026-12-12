@@ -682,3 +682,11 @@
 }
 .invite-card .inv-title, .invite-card h1, .invite-card b, .invite-card p { color: var(--i-ink); }
 .invite-card .inv-kicker { color: var(--i-accent); }
+/* On phones, tab bars wrap onto more lines instead of hiding tabs off-screen. */
+@media (max-width: 700px) {
+  .tabs { flex-wrap: wrap; overflow: visible; border-radius: 1.4rem; }
+  .tabs button, .tabs a { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+/* Long option labels (Sinhala/Tamil) must not stretch a form wider than its card. */
+select, input, textarea { max-width: 100%; min-width: 0; }
+.planner-side select, .planner-side input { width: 100%; }

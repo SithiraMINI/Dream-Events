@@ -2738,3 +2738,6 @@ p {
 
 /* Letter-spacing splits Sinhala and Tamil letters apart; keep their text unspaced. */
 html:is(:lang(si), :lang(ta)) body *:not([translate="no"]):not(.brand *) { letter-spacing: 0 !important; }
+/* Long Sinhala/Tamil words may wrap anywhere rather than push the page wider than the screen. */
+html:is(:lang(si), :lang(ta)) body { overflow-wrap: anywhere; }
+html:is(:lang(si), :lang(ta)) :is(.planner-side, .footer-brand, .newsletter, .header-inner) { min-width: 0; }

@@ -357,6 +357,7 @@ function renderShell(page, lang) {
   if (page.chat !== false) extras.push(partial("chat"));
 
   return base
+    .replaceAll("{{siteUrl}}", siteUrl)
     .replace("{{lang}}", lang.code)
     .replace("{{title}}", esc(page.title || "Dream Events"))
     .replace("{{description}}", esc(page.description || ""))
