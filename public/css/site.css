@@ -810,6 +810,98 @@ p {
     z-index: 2;
   }
 }
+/* Sinhala and Tamil labels are too long for one row: always use the menu button. */
+@media (min-width: 1181px) {
+  html:is(:lang(si), :lang(ta)) .menu-toggle {
+    display: block;
+  }
+  html:is(:lang(si), :lang(ta)) .nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 6.5rem clamp(1.5rem, 6vw, 3rem) 2.5rem;
+    overflow-y: auto;
+    background: rgba(248, 253, 255, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0.4s;
+  }
+  html:is(:lang(si), :lang(ta)) .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    gap: 0;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-links > a,
+  html:is(:lang(si), :lang(ta)) .nav-group-toggle {
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.55rem 0;
+    border-radius: 0;
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+    font-weight: 600;
+    color: var(--ink);
+    background: none !important;
+    border-bottom: 1px solid var(--line);
+  }
+  html:is(:lang(si), :lang(ta)) .nav-panel {
+    position: static;
+    width: auto;
+    padding: 0.4rem 0 0.8rem;
+    transform: none !important;
+    opacity: 1;
+    visibility: visible;
+    display: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-group.is-open .nav-panel {
+    display: grid;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-panel a {
+    padding: 0.6rem 0.2rem;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-tools {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-account {
+    width: auto;
+    height: 48px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  html:is(:lang(si), :lang(ta)) .nav-account-label {
+    display: inline;
+  }
+  html:is(:lang(si), :lang(ta)) .nav .button {
+    min-height: 48px;
+    flex: 1 1 auto;
+  }
+  html:is(:lang(si), :lang(ta)) .brand {
+    position: relative;
+    z-index: 2;
+  }
+}
+
 @media (max-width: 520px) {
   .brand span {
     font-size: 0.8rem;
@@ -2643,3 +2735,6 @@ p {
 .eyebrow.center { justify-content: center; }
 .nf-mark { margin: 0 auto 1.5rem; width: 120px; height: auto; }
 .nf-eyebrow { justify-content: center; }
+
+/* Letter-spacing splits Sinhala and Tamil letters apart; keep their text unspaced. */
+html:is(:lang(si), :lang(ta)) body *:not([translate="no"]):not(.brand *) { letter-spacing: 0 !important; }

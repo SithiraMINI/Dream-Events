@@ -5,6 +5,7 @@ if (reduceMotion) root.classList.add("reduced");
 
 /* ---------------- header, menu & "Plan with us" panel ---------------- */
 (function header() {
+  const compact = () => /^(si|ta)$/.test(document.documentElement.lang) || window.innerWidth <= 1180;
   const header = $(".site-header");
   const toggle = $(".menu-toggle");
   const nav = $(".nav");
@@ -27,14 +28,14 @@ if (reduceMotion) root.classList.add("reduced");
     if (finePointer) {
       let timer = 0;
       g.addEventListener("pointerenter", () => {
-        if (window.innerWidth <= 1180) return;
+        if (compact()) return;
         clearTimeout(timer);
         closeGroups(g);
         g.classList.add("is-open");
         btn?.setAttribute("aria-expanded", "true");
       });
       g.addEventListener("pointerleave", () => {
-        if (window.innerWidth <= 1180) return;
+        if (compact()) return;
         timer = setTimeout(() => {
           g.classList.remove("is-open");
           btn?.setAttribute("aria-expanded", "false");
@@ -65,7 +66,7 @@ if (reduceMotion) root.classList.add("reduced");
         closeGroups();
       }
     });
-    window.addEventListener("resize", () => window.innerWidth > 1180 && close());
+    window.addEventListener("resize", () => !compact() && close());
   }
   if (!header) return;
   let last = window.scrollY;

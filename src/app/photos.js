@@ -64,5 +64,5 @@ export const PHOTOS = [
 export const byId = Object.fromEntries(PHOTOS.map((p) => [p.id, p]));
 
 export function photoSrc(id, size = "md") {
-  return `assets/photos/${id}-${size}.webp`;
+  return `/assets/photos/${id}-${size}.webp`;
 }

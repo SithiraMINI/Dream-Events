@@ -165,6 +165,8 @@ function eachTextBlock($, rootSel, fn) {
 }
 const BLOCK_ONLY_CONTAINERS = new Set(["html", "body", "main", "section", "div", "header", "footer", "nav", "ul", "ol", "dl", "form", "article", "aside", "figure", "fieldset", "table", "tbody", "thead", "tr", "optgroup"]);
 
+const plain = (s) => s.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+
 function translateDom($, dict, missing, pageId) {
   const t = (s) => {
     const key = normalise(s);
@@ -187,12 +189,12 @@ function translateDom($, dict, missing, pageId) {
       const v = $el.attr(a);
       if (!v) continue;
       const tr = t(v);
-      if (tr != null) $el.attr(a, tr.replace(/<[^>]*>/g, ""));
+      if (tr != null) $el.attr(a, plain(tr));
     }
   });
   $("optgroup[label]").each((_, el) => {
     const tr = t($(el).attr("label"));
-    if (tr != null) $(el).attr("label", tr);
+    if (tr != null) $(el).attr("label", plain(tr));
   });
   return t;
 }
@@ -426,8 +428,9 @@ async function renderAll() {
         add(page.description || "");
       } else {
         const t = translateDom($, dicts[lang.code], missing[lang.code], page.route);
-        const title = t(page.title || "") || page.title;
-        const desc = t(page.description || "") || page.description;
+        const tt = t(page.title || ""), td = t(page.description || "");
+        const title = tt ? plain(tt) : page.title;
+        const desc = td ? plain(td) : page.description;
         $("title").text(title);
         $('meta[name="description"]').attr("content", desc);
         $('meta[property="og:title"]').attr("content", title);
