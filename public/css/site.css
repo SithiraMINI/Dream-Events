@@ -357,6 +357,9 @@ p {
 .swarm-on .welcome-mark {
   visibility: hidden;
 }
+.welcome-static .welcome-mark {
+  visibility: visible;
+}
 
 /* rings of light around the orb the butterflies are born from */
 .welcome-halo {
@@ -429,7 +432,6 @@ p {
   opacity: 0;
   transform: translateY(0.5em) rotateX(-88deg);
   transform-origin: 50% 100%;
-  filter: blur(5px);
   background: linear-gradient(100deg, var(--ink) 0 38%, #b8852f 45%, #fff1cf 50%, #b8852f 55%, var(--ink) 62% 100%);
   background-size: 320% 100%;
   background-position: 100% 0;
@@ -2965,6 +2967,7 @@ html:is(:lang(si), :lang(ta)) :is(.planner-side, .footer-brand, .newsletter, .he
   color: inherit;
 }
 .is-split em .sw-i {
+  filter: none;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -3057,12 +3060,12 @@ html:is(:lang(si), :lang(ta)) :is(.planner-side, .footer-brand, .newsletter, .he
   pointer-events: none;
 }
 
-.hero-copy {
+.tilt-on .hero-copy {
   transform: perspective(1500px) rotateY(calc(var(--hx, 0) * 2.4deg)) rotateX(calc(var(--hy, 0) * -1.8deg));
   transform-style: preserve-3d;
   transition: transform 0.8s var(--ease);
 }
-.hero h1 {
+.tilt-on .hero h1 {
   translate: 0 0 40px;
 }
 

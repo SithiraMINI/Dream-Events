@@ -8,9 +8,9 @@ export function initMotion() {
   if (reduceMotion) return;
   splitHeadings();
   scrollButterfly();
+  sparkles();
   if (finePointer) {
     magnetic();
-    sparkles();
     heroTilt();
   }
 }
@@ -127,7 +127,7 @@ function sparkles() {
   window.addEventListener(
     "pointermove",
     (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || !finePointer) return;
       if (e.target.closest?.("input, textarea, select, [contenteditable], .no-sparkle")) return;
       const d = Math.hypot(e.clientX - lx, e.clientY - ly);
       if (lx < 0 || d > 11) {
@@ -151,6 +151,30 @@ function sparkles() {
           raf = requestAnimationFrame(tick);
         }
       }
+    },
+    { passive: true }
+  );
+  const spawn = (x, y, vx, vy) =>
+    P.length < 90 &&
+    P.push({ x, y, vx, vy, r: 3 + Math.random() * 3.6, t: 0, life: 0.6 + Math.random() * 0.6, c: COLS[(Math.random() * COLS.length) | 0], rot: Math.random() * Math.PI });
+  const start = () => {
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  // on phones and tablets: a little burst of sparkles wherever you tap
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.pointerType === "mouse") return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable], .no-sparkle")) return;
+      for (let k = 0; k < 14; k++) {
+        const a = (k / 14) * Math.PI * 2 + Math.random() * 0.4;
+        const sp = 50 + Math.random() * 90;
+        spawn(e.clientX, e.clientY, Math.cos(a) * sp, Math.sin(a) * sp);
+      }
+      start();
     },
     { passive: true }
   );
@@ -197,6 +221,7 @@ function sparkles() {
 function heroTilt() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
+  root.classList.add("tilt-on");
   let raf = 0;
   let x = 0;
   let y = 0;

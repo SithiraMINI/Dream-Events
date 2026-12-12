@@ -21,8 +21,15 @@ export function welcome() {
     sessionStorage.removeItem(KEY);
     history.replaceState(null, "", location.pathname + location.hash);
   }
+  // The full welcome plays whenever someone arrives at the site or reloads the page.
+  // Coming back to the home page from another page of the site gets a short version.
   const seen = sessionStorage.getItem(KEY) === "1";
-  const quick = seen || reduceMotion;
+  const nav = performance.getEntriesByType?.("navigation")?.[0];
+  let fromSite = false;
+  try {
+    fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname !== location.pathname;
+  } catch (_) {}
+  const quick = reduceMotion || (seen && fromSite && nav?.type !== "reload");
   root.classList.add("is-welcoming");
   if (quick) root.classList.add("welcome-quick");
   splitWords(el);
@@ -66,21 +73,31 @@ export function welcome() {
   }
 
   const burst = () => el.classList.add("is-burst");
+  let isFormed = false;
   const formed = () => {
+    if (isFormed || released) return;
+    isFormed = true;
     burst();
     el.classList.add("is-formed");
     // hold the finished logo for a moment, with the line counting down to the page
     later(() => release("formed"), 2900);
   };
   // Start once the scene is drawing (or straight away without WebGL).
+  const staticPlay = () => {
+    // no butterflies (no 3D, or they could not start): the logo and words play on their own
+    root.classList.add("welcome-static");
+    later(burst, 500);
+    later(formed, 1800);
+  };
   const begin = () => {
     el.classList.add("is-playing");
-    if (root.classList.contains("no-webgl")) {
-      // no 3D: the static logo and words play on their own
-      later(burst, 600);
-      later(formed, 1600);
-    }
+    if (root.classList.contains("no-webgl")) staticPlay();
+    // the butterflies should be on their way within a few seconds; if not, don't wait for them
+    else later(() => !root.classList.contains("swarm-on") && staticPlay(), 3000);
   };
+  // never leave anyone waiting for the words and the Enter button
+  later(burst, 4500);
+  later(formed, 8500);
   if (root.classList.contains("scene-ready")) begin();
   else window.addEventListener("de:scene-ready", begin, { once: true });
   window.addEventListener("de:swarm-burst", burst, { once: true });
