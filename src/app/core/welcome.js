@@ -110,8 +110,12 @@ function splitWords(scope) {
   scope.querySelectorAll(".welcome-name span").forEach((s, i) => s.style.setProperty("--i", i));
   scope.querySelectorAll("[data-split-words]").forEach((p) => {
     const words = p.textContent.trim().split(/\s+/);
-    p.setAttribute("aria-label", p.textContent.trim());
+    const full = p.textContent.trim();
     p.textContent = "";
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = full;
+    p.append(sr);
     words.forEach((w, i) => {
       const s = document.createElement("span");
       s.className = "ww";

@@ -140,7 +140,7 @@ export function noBackend(host, what) {
     h(
       "div",
       { class: "empty glass" },
-      h("img", { src: "/assets/brand/logo-mark.png", alt: "", width: 441, height: 254 }),
+      h("img", { src: "/assets/brand/logo-mark.webp", alt: "", width: 441, height: 254 }),
       h("h3", {}, t("{what} is opening soon", { what })),
       h("p", {}, t("In the meantime our team is happy to help you directly on WhatsApp or by phone.")),
       h("a", { class: "button", href: "https://wa.me/94710710706", target: "_blank", rel: "noopener noreferrer" }, t("Message us on WhatsApp"))

@@ -99,7 +99,7 @@ async function bookings(panel) {
       h(
         "div",
         { class: "empty glass" },
-        h("img", { src: "/assets/brand/logo-mark.png", alt: "" }),
+        h("img", { src: "/assets/brand/logo-mark.webp", alt: "" }),
         h("h3", {}, t("No events here yet")),
         h("p", {}, t("When you book with {email}, your event appears here. Booked with another email? Sign in with that one.", { email: user.email })),
         h("a", { class: "button", href: url("/book") }, t("Plan an event"))

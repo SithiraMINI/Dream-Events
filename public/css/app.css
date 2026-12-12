@@ -318,6 +318,7 @@
 }
 .empty img { width: 84px; margin: 0 auto 1rem; opacity: 0.85; }
 .empty h3 { margin-bottom: 0.5rem; }
+.empty h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.08; margin-bottom: 0.5rem; }
 .empty p { color: var(--muted); max-width: 32rem; margin: 0 auto 1rem; }
 .skeleton { border-radius: var(--radius); min-height: 220px; background: linear-gradient(100deg, rgba(255, 255, 255, 0.5) 30%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.5) 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -612,7 +613,7 @@
 .invite-card .inv-when b { font-family: var(--display); font-size: 1.6rem; font-weight: 600; }
 .invite-card .inv-msg { max-width: 30rem; margin: 0 auto; white-space: pre-line; }
 .invite-card .inv-wings { position: absolute; inset: 0; pointer-events: none; }
-.invite-card .inv-wings span { position: absolute; width: 34px; height: 24px; opacity: 0.5; background: url("/assets/brand/logo-mark.png") center / contain no-repeat; animation: inv-fly 9s ease-in-out infinite; }
+.invite-card .inv-wings span { position: absolute; width: 34px; height: 24px; opacity: 0.5; background: url("/assets/brand/logo-mark.webp") center / contain no-repeat; animation: inv-fly 9s ease-in-out infinite; }
 .invite-card .inv-wings span:nth-child(1) { left: 8%; top: 12%; }
 .invite-card .inv-wings span:nth-child(2) { right: 9%; top: 26%; animation-delay: -3s; transform: scale(0.7); }
 .invite-card .inv-wings span:nth-child(3) { left: 14%; bottom: 14%; animation-delay: -6s; transform: scale(0.8); }

@@ -29,21 +29,12 @@ function seeded(seed) {
   };
 }
 
-function hasWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch (_) {
-    return false;
-  }
-}
-
 function announceReady() {
   root.classList.add("scene-ready");
   window.dispatchEvent(new CustomEvent("de:scene-ready"));
 }
 
-if (!canvas || !hasWebGL()) {
+if (!canvas) {
   root.classList.add("no-webgl");
   announceReady();
 } else {
@@ -117,7 +108,7 @@ function start() {
   if (isHome && !reduceMotion) {
     swarm0 = new Swarm({ count: lowPower ? 170 : 320, ambient: lowPower ? 8 : 16, quick: root.classList.contains("welcome-quick"), pixelRatio, dust: lowPower ? 900 : 1800 });
     swarm0.objects.forEach((o) => scene.add(o));
-    swarm0.init("/assets/brand/logo-mark.png").then(() => {
+    swarm0.init("/assets/brand/logo-mark.webp").then(() => {
       layoutSwarm();
       root.classList.add("swarm-on");
     });

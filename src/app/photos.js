@@ -1,5 +1,5 @@
 // Photo library for Dream Events. Used by the 3D scene and the gallery.
-// Files live in assets/photos/<id>-{sm,md,lg}.webp ; w/h are the source sizes.
+// Files live in assets/photos/<id>-{xs,sm,md,lg}.webp ; w/h are the source sizes.
 
 export const CATEGORIES = {
   lanterns: "Lantern nights",
@@ -62,6 +62,13 @@ export const PHOTOS = [
 ];
 
 export const byId = Object.fromEntries(PHOTOS.map((p) => [p.id, p]));
+
+/** srcset with the extra-small and small files, so phones pick the lighter one. */
+export function photoSet(id) {
+  const p = byId[id];
+  const k = p ? p.w / Math.max(p.w, p.h) : 1;
+  return `${photoSrc(id, "xs")} ${Math.round(400 * k)}w, ${photoSrc(id, "sm")} ${Math.round(640 * k)}w`;
+}
 
 export function photoSrc(id, size = "md") {
   return `/assets/photos/${id}-${size}.webp`;

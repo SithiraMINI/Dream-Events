@@ -12,7 +12,7 @@ export function inviteCard(inv) {
     "article",
     { class: `invite-card theme-${inv.theme || "pearl"}`, translate: "no" },
     h("div", { class: "inv-wings", "aria-hidden": "true" }, h("span"), h("span"), h("span")),
-    inv.cover ? h("img", { src: mediaUrl(inv.cover), alt: "", style: "width:100%;max-height:260px;object-fit:cover;border-radius:18px;margin-bottom:1.4rem;position:relative" }) : h("img", { class: "inv-mark", src: "/assets/brand/logo-mark.png", alt: "" }),
+    inv.cover ? h("img", { src: mediaUrl(inv.cover), alt: "", style: "width:100%;max-height:260px;object-fit:cover;border-radius:18px;margin-bottom:1.4rem;position:relative" }) : h("img", { class: "inv-mark", src: "/assets/brand/logo-mark.webp", alt: "" }),
     h("p", { class: "inv-kicker" }, t(KINDS[inv.kind] || KINDS.other)),
     h("h1", { class: "inv-title" }, inv.title || t("Your title here")),
     inv.hosts ? h("p", { class: "inv-host" }, inv.hosts) : null,

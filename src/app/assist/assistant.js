@@ -21,7 +21,7 @@ const TOPICS = [
   {
     id: "price",
     words: ["price", "prices", "cost", "how much", "budget", "rate", "rates", "charge", "quote", "kiyada", "keeyada", "gana", "ගාන", "කීයද", "මිල", "ගාස්තු", "விலை", "எவ்வளவு", "கட்டணம்"],
-    answer: "Every event is different, so we give a personal quote based on your guests, venue and ideas. Our packages are a good starting point, and in the booking form you can share a budget range so our proposal fits it.",
+    answer: "Every event is different. Corporate and wedding packages are quoted personally based on your guests, venue and ideas, and for concerts and festivals the budget is negotiable. In the booking form you can share a budget range so our proposal fits it.",
     actions: [["See packages", "/packages"], ["Get a quote", "/book"]],
   },
   {

@@ -1,4 +1,4 @@
-import { CATEGORIES, PHOTOS, byId, photoSrc } from "../photos.js";
+import { CATEGORIES, PHOTOS, byId, photoSet, photoSrc } from "../photos.js";
 import { $, $$, clamp, reduceMotion, root } from "../core/dom.js";
 import { lightbox } from "../core/lightbox.js";
 import { t } from "../i18n.js";
@@ -8,8 +8,21 @@ export default function home() {
   journey();
   film();
   gallery();
-  mountUpcoming();
-  mountReviewStrip();
+  // Events and reviews come from the database. Fetch them once the visitor starts
+  // exploring (or the page has settled) so they never slow down the first view.
+  let live = false;
+  const goLive = () => {
+    if (live) return;
+    live = true;
+    ["scroll", "pointerdown", "keydown"].forEach((e) => window.removeEventListener(e, goLive));
+    mountUpcoming();
+    mountReviewStrip();
+  };
+  ["scroll", "pointerdown", "keydown"].forEach((e) => window.addEventListener(e, goLive, { passive: true, once: true }));
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+  const settle = () => setTimeout(() => idle(goLive, { timeout: 3000 }), 4000);
+  if (document.readyState === "complete") settle();
+  else window.addEventListener("load", settle, { once: true });
 }
 
 /* ---------------- journey chapters ---------------- */
@@ -112,9 +125,11 @@ function gallery() {
       b.className = "flow-item";
       b.setAttribute("aria-label", t("{title}. Open photo {n} of {total}", { title: t(p.title), n: i + 1, total: ids.length }));
       const im = document.createElement("img");
+      im.sizes = "(max-width: 1100px) 34vw, 380px";
+      im.srcset = photoSet(id);
       im.src = photoSrc(id, "sm");
       im.alt = t(p.alt);
-      im.loading = i < 10 ? "eager" : "lazy";
+      im.loading = "lazy";
       im.decoding = "async";
       im.draggable = false;
       const cap = document.createElement("span");
@@ -134,6 +149,8 @@ function gallery() {
       g.type = "button";
       g.setAttribute("aria-label", t("Open photo: {title}", { title: t(p.title) }));
       const gi = document.createElement("img");
+      gi.sizes = "(max-width: 700px) 50vw, 300px";
+      gi.srcset = photoSet(id);
       gi.src = photoSrc(id, "sm");
       gi.alt = t(p.alt);
       gi.loading = "lazy";

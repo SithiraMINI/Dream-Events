@@ -15,6 +15,7 @@
 // translation stays in English and is listed in dist/_i18n-missing.json.
 
 import { build as esbuild, context as esbuildContext } from "esbuild";
+import crypto from "node:crypto";
 import * as cheerio from "cheerio";
 import { marked } from "marked";
 import fs from "node:fs";
@@ -343,9 +344,9 @@ function renderShell(page, lang) {
     `<meta property="og:image" content="${siteUrl}${image}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`
   );
-  if (scene !== "none") head.push(`<script type="module" src="/js/scene.js"></script>`);
+  if (scene !== "none") head.push(`<script src="${ASSET["/js/gpu.js"]}"></script>`, `<script type="module" src="${ASSET["/js/scene.js"]}"></script>`);
   if (analytics.vercel) head.push(`<script defer src="/_vercel/insights/script.js"></script>`);
-  if (analytics.ga) head.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(analytics.ga)}"></script><script src="/js/ga.js" data-ga="${esc(analytics.ga)}"></script>`);
+  if (analytics.ga) head.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(analytics.ga)}"></script><script src="${ASSET["/js/ga.js"]}" data-ga="${esc(analytics.ga)}"></script>`);
 
   const bodyAttrs = [`data-page="${esc(page.page || path.basename(page.file, ".html"))}"`];
   if (scene !== "none") bodyAttrs.push(`data-scene="${esc(scene)}"`);
@@ -357,6 +358,8 @@ function renderShell(page, lang) {
   if (page.chat !== false) extras.push(partial("chat"));
 
   return base
+    .replace(CSS_LINKS, ASSET.css ? `<link rel="stylesheet" href="${ASSET.css}" />` : CSS_LINKS)
+    .replace('src="/js/app.js"', `src="${ASSET["/js/app.js"]}"`)
     .replaceAll("{{siteUrl}}", siteUrl)
     .replace("{{lang}}", lang.code)
     .replace("{{title}}", esc(page.title || "Dream Events"))
@@ -477,8 +480,14 @@ async function renderAll() {
 // ---------------------------------------------------------------------------
 // javascript
 // ---------------------------------------------------------------------------
+// Fingerprinted names (app.js -> app-HASH.js) so browsers can cache them for a year.
+const ASSET = { "/js/app.js": "/js/app.js", "/js/scene.js": "/js/scene.js", "/js/gpu.js": "/js/gpu.js", "/js/ga.js": "/js/ga.js", css: null };
+const CSS_LINKS = `<link rel="stylesheet" href="/css/fonts.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/app.css" />`;
+
 const jsOptions = {
-  entryPoints: { app: path.join(SRC, "app", "main.js"), scene: path.join(SRC, "scene", "index.js"), ga: path.join(SRC, "app", "ga.js") },
+  entryPoints: { app: path.join(SRC, "app", "main.js"), scene: path.join(SRC, "scene", "boot.js"), ga: path.join(SRC, "app", "ga.js") },
   outdir: path.join(OUT, "js"),
   bundle: true,
   splitting: true,
@@ -487,6 +496,8 @@ const jsOptions = {
   minify: !WATCH,
   sourcemap: WATCH ? "inline" : false,
   chunkNames: "chunks/[name]-[hash]",
+  entryNames: WATCH ? "[name]" : "[name]-[hash]",
+  metafile: true,
   legalComments: "none",
   define: { __DE_CONFIG__: JSON.stringify(publicConfig) },
   logLevel: "warning",
@@ -501,6 +512,7 @@ async function main() {
   const t0 = Date.now();
   await copyPublic();
   if (WATCH) {
+    await esbuild({ entryPoints: { gpu: path.join(SRC, "scene", "gpu.js") }, outdir: path.join(OUT, "js"), bundle: true, format: "iife", target: "es2020", logLevel: "warning" });
     const ctx = await esbuildContext(jsOptions);
     await ctx.rebuild();
     await renderAll();
@@ -522,7 +534,29 @@ async function main() {
     console.log("watching for changes…");
     return;
   }
-  await esbuild(jsOptions);
+  const js = await esbuild(jsOptions);
+  // the GPU check runs in <head> before the first paint, so it is a plain script on its own
+  const gpu = await esbuild({ entryPoints: { gpu: path.join(SRC, "scene", "gpu.js") }, outdir: path.join(OUT, "js"), entryNames: "[name]-[hash]", bundle: true, format: "iife", target: "es2020", minify: true, metafile: true, legalComments: "none", logLevel: "warning" });
+  js.metafile.outputs = { ...js.metafile.outputs, ...gpu.metafile.outputs };
+  for (const [file, info] of Object.entries(js.metafile.outputs)) {
+    if (!info.entryPoint) continue;
+    const name = path.basename(file).replace(/-[A-Z0-9]+\.js$/, ".js");
+    ASSET[`/js/${name}`] = "/js/" + path.relative(path.join(OUT, "js"), file).split(path.sep).join("/");
+  }
+  // one minified stylesheet instead of three
+  const css = await esbuild({
+    stdin: { contents: '@import "./fonts.css";\n@import "./site.css";\n@import "./app.css";\n', resolveDir: path.join(ROOT, "public", "css"), loader: "css", sourcefile: "main.css" },
+    bundle: true,
+    minify: true,
+    write: false,
+    external: ["*.woff2", "*.png", "*.webp", "*.jpg", "*.svg"],
+    target: ["chrome100", "safari15", "firefox100"],
+    logLevel: "warning",
+  });
+  const cssText = css.outputFiles[0].text;
+  const cssName = `main-${crypto.createHash("sha256").update(cssText).digest("hex").slice(0, 10)}.css`;
+  await fsp.writeFile(path.join(OUT, "css", cssName), cssText);
+  ASSET.css = `/css/${cssName}`;
   await renderAll();
   console.log(`built in ${((Date.now() - t0) / 1000).toFixed(1)}s → dist/ (supabase: ${publicConfig.supabaseUrl ? "on" : "off"}, payhere: ${publicConfig.payhere ? "on" : "off"})`);
 }

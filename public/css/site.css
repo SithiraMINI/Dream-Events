@@ -366,10 +366,11 @@ p {
   --halo: clamp(190px, calc(var(--logo-w, 30vw) * 0.72), 440px);
   position: absolute;
   left: 50%;
-  top: var(--logo-y, 41.5vh);
+  top: 0;
   width: var(--halo);
   height: var(--halo);
-  transform: translate(-50%, -50%);
+  /* moved with transform (not top) so it never counts as a layout shift */
+  transform: translate(-50%, calc(var(--logo-y, 41.5vh) - 50%));
 }
 .welcome-ring {
   width: 100%;
@@ -592,6 +593,9 @@ p {
 }
 .welcome-done:not(.welcome-quick) .site-header {
   animation: welcomeHeader 1.3s 0.35s var(--ease) backwards;
+}
+html {
+  scrollbar-gutter: stable;
 }
 .is-welcoming body {
   overflow: hidden;
@@ -1306,7 +1310,7 @@ p {
   top: 18vh;
   width: min(36vw, 460px);
   aspect-ratio: 1.75;
-  background: url(../assets/brand/logo-mark.png) center / contain no-repeat;
+  background: url(../assets/brand/logo-mark.webp) center / contain no-repeat;
   opacity: 0.18;
   z-index: -1;
 }
@@ -2276,7 +2280,7 @@ p {
   height: 300px;
   right: -60px;
   bottom: -40px;
-  background: url(../assets/brand/logo-full-white.png) center / contain no-repeat;
+  background: url(../assets/brand/logo-full-white.webp) center / contain no-repeat;
   opacity: 0.07;
   pointer-events: none;
 }
@@ -2379,7 +2383,9 @@ p {
   width: 170px;
   margin-bottom: 1rem;
 }
-.site-footer h4 {
+.site-footer .footer-h {
+  font-family: var(--sans);
+  line-height: 1.4;
   margin: 0 0 0.9rem;
   font-size: 0.72rem;
   font-weight: 800;
@@ -2586,11 +2592,16 @@ p {
 
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.2rem;
   perspective: 1200px;
 }
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
   .stat-row {
     grid-template-columns: 1fr;
   }
@@ -3125,4 +3136,46 @@ html:is(:lang(si), :lang(ta)) :is(.planner-side, .footer-brand, .newsletter, .he
 }
 body[data-scene="home"] .replay-welcome {
   display: inline;
+}
+
+/* packages: "What's included" label and the team contacts band */
+.pkg-inc {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.people-band {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 960px;
+  margin: 2.6rem auto 0;
+  text-align: left;
+}
+.people-band .person {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  background: var(--glass);
+  border: 1px solid rgba(19, 48, 74, 0.1);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+.people-band .person:hover {
+  background: #fff;
+}
+.people-band .person span {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.people-band .person strong {
+  color: var(--blue);
+  font-size: 1.3rem;
+}
+@media (max-width: 760px) {
+  .people-band {
+    grid-template-columns: 1fr;
+  }
 }
