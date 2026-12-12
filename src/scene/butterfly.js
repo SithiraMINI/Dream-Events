@@ -16,8 +16,8 @@ let bodyGeo = null;
 let headGeo = null;
 const bodyMat = new THREE.MeshBasicMaterial({ color: "#17324a", transparent: true });
 
-function buildGeometry() {
-  if (wingGeoR) return;
+/** The outline of one (right) wing in the XY plane; +Y points to the head. */
+export function wingShape() {
   const s = new THREE.Shape();
   // Forewing (y > 0 is forward)
   s.moveTo(0, 0.04);
@@ -29,7 +29,12 @@ function buildGeometry() {
   s.bezierCurveTo(0.72, -0.9, 0.42, -0.86, 0.26, -0.66);
   s.bezierCurveTo(0.14, -0.5, 0.06, -0.28, 0, -0.1);
   s.lineTo(0, 0.04);
-  wingGeoR = new THREE.ShapeGeometry(s, 28);
+  return s;
+}
+
+function buildGeometry() {
+  if (wingGeoR) return;
+  wingGeoR = new THREE.ShapeGeometry(wingShape(), 28);
   wingGeoR.rotateX(Math.PI / 2);
   wingGeoL = wingGeoR.clone();
   wingGeoL.scale(-1, 1, 1);

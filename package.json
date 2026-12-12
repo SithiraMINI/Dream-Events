@@ -2,14 +2,23 @@
   "name": "dream-events",
   "version": "2.0.0",
   "private": true,
-  "description": "Dream Events — immersive 3D website (static, deploys from public/)",
+  "description": "Dream Events \u2014 immersive 3D event management website (Vercel + Supabase + PayHere)",
   "scripts": {
-    "build": "esbuild src/scene/index.js --bundle --minify --format=esm --target=es2020 --outfile=public/js/scene.js",
-    "watch": "npm run build -- --watch",
-    "serve": "npx --yes http-server public -p 8080 -c-1"
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "serve": "node scripts/serve.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs"
   },
   "devDependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cheerio": "^1.2.0",
     "esbuild": "^0.25.0",
+    "marked": "^18.4.1",
+    "qrcode-generator": "^2.0.4",
     "three": "^0.187.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
   }
 }

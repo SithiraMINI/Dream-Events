@@ -1,0 +1,217 @@
+---
+title: Book an event | Dream Events
+description: Check availability and request your wedding, corporate event, concert or festival with Dream Events in a few simple steps.
+image: /assets/photos/a-19-lg.webp
+scene: ambient
+nav: book
+page: book
+---
+<main id="main" class="page">
+  <section class="page-hero page-hero-compact">
+    <div class="shell">
+      <p class="eyebrow reveal">Book an event</p>
+      <h1 class="reveal d1">Let's make it <em>happen.</em></h1>
+      <p class="lead reveal d2">Five short steps. Check your date, tell us what you're dreaming of, and our team will come back to you with ideas and a personal quote.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="shell book-layout">
+      <form class="wizard glass reveal" id="booking-form" novalidate>
+        <ol class="wizard-steps" aria-label="Booking steps">
+          <li data-step-dot="1" aria-current="step"><span>1</span><b>Occasion</b></li>
+          <li data-step-dot="2"><span>2</span><b>Date</b></li>
+          <li data-step-dot="3"><span>3</span><b>Details</b></li>
+          <li data-step-dot="4"><span>4</span><b>Style &amp; budget</b></li>
+          <li data-step-dot="5"><span>5</span><b>Your details</b></li>
+        </ol>
+        <div class="wizard-progress" aria-hidden="true"><span></span></div>
+
+        <!-- 1 · occasion -->
+        <fieldset class="wizard-step" data-step="1">
+          <legend><span class="step-kicker">Step 1 of 5</span>What are we celebrating?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="event_type" value="wedding" required /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z" /></svg></span><strong>Wedding</strong><small>Ceremony, reception or both</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="corporate" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg></span><strong>Corporate event</strong><small>Launches, AGMs, summits, galas</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="concert" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></span><strong>Concert</strong><small>Live music, ticketed shows</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="festival" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" /></svg></span><strong>Festival</strong><small>Lanterns, Holi, cultural nights</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="private" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14M7 21V10h10v11M12 10V6M10 4c0 1 2 2 2 2s2-1 2-2a2 2 0 0 0-4 0z" /></svg></span><strong>Private party</strong><small>Birthdays, anniversaries, homecomings</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="cultural" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span><strong>Community &amp; brand</strong><small>Activations, school &amp; community events</small></label>
+            <label class="choice"><input type="radio" name="event_type" value="other" /><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg></span><strong>Something else</strong><small>Tell us your idea</small></label>
+          </div>
+        </fieldset>
+
+        <!-- 2 · date -->
+        <fieldset class="wizard-step" data-step="2" hidden>
+          <legend><span class="step-kicker">Step 2 of 5</span>When is the big day?</legend>
+          <div class="cal" data-calendar>
+            <div class="cal-head">
+              <button class="round-btn cal-prev" type="button" aria-label="Previous month">←</button>
+              <strong class="cal-title" aria-live="polite"></strong>
+              <button class="round-btn cal-next" type="button" aria-label="Next month">→</button>
+            </div>
+            <div class="cal-grid" role="grid" aria-label="Choose a date"></div>
+            <ul class="cal-legend">
+              <li><i class="lg-free"></i>Available</li>
+              <li><i class="lg-limited"></i>Fully booked</li>
+              <li><i class="lg-picked"></i>Your date</li>
+            </ul>
+          </div>
+          <input type="hidden" name="event_date" />
+          <p class="cal-picked" aria-live="polite"></p>
+          <div class="field-row">
+            <label class="field"><span>Time of day</span>
+              <select name="start_time">
+                <option value="">Not sure yet</option>
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="evening">Evening</option>
+                <option value="full-day">Full day</option>
+                <option value="multi-day">More than one day</option>
+              </select>
+            </label>
+            <div class="field field-checks">
+              <label class="check"><input type="checkbox" name="date_flexible" /><span>My date is flexible</span></label>
+              <label class="check"><input type="checkbox" name="no_date" /><span>I don't have a date yet</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3 · details -->
+        <fieldset class="wizard-step" data-step="3" hidden>
+          <legend><span class="step-kicker">Step 3 of 5</span>Tell us about it</legend>
+          <div class="field-row">
+            <label class="field"><span>Expected guests</span><input type="number" name="guests" min="1" max="100000" inputmode="numeric" placeholder="e.g. 150" /></label>
+            <label class="field"><span>Area</span>
+              <select name="area">
+                <option value="">Choose an area</option>
+                <option>Matara</option>
+                <option>Galle</option>
+                <option>Hambantota</option>
+                <option>Colombo</option>
+                <option>Kandy</option>
+                <option>Negombo</option>
+                <option value="Other">Somewhere else in Sri Lanka</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Venue (if you have one)</span><input type="text" name="venue" maxlength="160" placeholder="Hotel, hall, beach, home…" autocomplete="off" /></label>
+          <label class="field"><span>Package</span>
+            <select name="package" id="package-select">
+              <option value="">Not sure — help me choose</option>
+              <optgroup label="Corporate events" data-for="corporate"><option value="executive">The Executive</option><option value="corporate-pinnacle">The Corporate Pinnacle</option><option value="enterprise-elite">The Enterprise Elite</option></optgroup>
+              <optgroup label="Weddings" data-for="wedding"><option value="intimate-romance">The Intimate Romance</option><option value="classic-elegance">The Classic Elegance</option><option value="royal-dream">The Royal Dream</option></optgroup>
+              <optgroup label="Concerts &amp; festivals" data-for="concert festival"><option value="indie-showcase-stage">The Indie Showcase Stage</option><option value="concert-horizon">The Concert Horizon</option><option value="mega-arena-production">The Mega Arena Production</option></optgroup>
+            </select>
+          </label>
+          <div class="field">
+            <span id="services-label">What would you like us to look after?</span>
+            <div class="chip-checks" role="group" aria-labelledby="services-label">
+              <label><input type="checkbox" name="services" value="venue" /><span>Finding a venue</span></label>
+              <label><input type="checkbox" name="services" value="decor" /><span>Décor &amp; styling</span></label>
+              <label><input type="checkbox" name="services" value="stage-lighting" /><span>Stage &amp; lighting</span></label>
+              <label><input type="checkbox" name="services" value="sound" /><span>Sound</span></label>
+              <label><input type="checkbox" name="services" value="photo-video" /><span>Photo &amp; video</span></label>
+              <label><input type="checkbox" name="services" value="catering" /><span>Catering</span></label>
+              <label><input type="checkbox" name="services" value="artists" /><span>Artists &amp; entertainment</span></label>
+              <label><input type="checkbox" name="services" value="invitations" /><span>Invitations &amp; RSVP</span></label>
+              <label><input type="checkbox" name="services" value="ticketing" /><span>Ticketing</span></label>
+              <label><input type="checkbox" name="services" value="security-permits" /><span>Security &amp; permits</span></label>
+              <label><input type="checkbox" name="services" value="transport" /><span>Transport &amp; logistics</span></label>
+              <label><input type="checkbox" name="services" value="full-planning" /><span>Everything, start to finish</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 4 · style & budget -->
+        <fieldset class="wizard-step" data-step="4" hidden>
+          <legend><span class="step-kicker">Step 4 of 5</span>The feeling &amp; the budget</legend>
+          <div class="field">
+            <span id="mood-label">Which mood feels right?</span>
+            <div class="chip-checks mood" role="group" aria-labelledby="mood-label">
+              <label><input type="radio" name="mood" value="Elegant &amp; timeless" /><span>Elegant &amp; timeless</span></label>
+              <label><input type="radio" name="mood" value="Bright &amp; joyful" /><span>Bright &amp; joyful</span></label>
+              <label><input type="radio" name="mood" value="Grand &amp; dramatic" /><span>Grand &amp; dramatic</span></label>
+              <label><input type="radio" name="mood" value="Relaxed &amp; intimate" /><span>Relaxed &amp; intimate</span></label>
+              <label><input type="radio" name="mood" value="High-energy" /><span>High-energy</span></label>
+              <label><input type="radio" name="mood" value="Traditional" /><span>Traditional</span></label>
+            </div>
+          </div>
+          <label class="field"><span>Approximate budget</span>
+            <select name="budget">
+              <option value="">I'd rather talk it through</option>
+              <option value="under-250k">Under LKR 250,000</option>
+              <option value="250k-500k">LKR 250,000 – 500,000</option>
+              <option value="500k-1m">LKR 500,000 – 1 million</option>
+              <option value="1m-2.5m">LKR 1 – 2.5 million</option>
+              <option value="2.5m-5m">LKR 2.5 – 5 million</option>
+              <option value="5m+">More than LKR 5 million</option>
+            </select>
+          </label>
+          <label class="field"><span>Anything else we should know?</span><textarea name="notes" rows="5" maxlength="3500" placeholder="Colours, themes, must-haves, the feeling you want guests to leave with…"></textarea></label>
+        </fieldset>
+
+        <!-- 5 · contact -->
+        <fieldset class="wizard-step" data-step="5" hidden>
+          <legend><span class="step-kicker">Step 5 of 5</span>How can we reach you?</legend>
+          <label class="field"><span>Full name</span><input type="text" name="name" autocomplete="name" required minlength="2" maxlength="120" /></label>
+          <div class="field-row">
+            <label class="field"><span>Mobile number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9\s\+\(\)\-]{7,20}" placeholder="07X XXX XXXX" /></label>
+            <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="consent" required /><span>I agree that Dream Events may contact me about this event, as described in the <a href="/privacy" target="_blank">privacy policy</a>.</span></label>
+        </fieldset>
+
+        <p class="form-status" id="booking-status" role="alert" hidden></p>
+
+        <div class="wizard-nav">
+          <button class="button button-ghost" type="button" data-wizard-back hidden>← Back</button>
+          <button class="button" type="button" data-wizard-next>Continue <span aria-hidden="true">→</span></button>
+          <button class="button" type="submit" data-wizard-submit hidden>Send my request <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <!-- done -->
+        <div class="wizard-done" data-wizard-done hidden tabindex="-1">
+          <div class="done-mark" aria-hidden="true"><img src="/assets/brand/logo-mark.png" alt="" width="441" height="254" /></div>
+          <p class="eyebrow center">Request received</p>
+          <h2>Thank you, <em data-done-name>friend</em>.</h2>
+          <p class="lead center-text">Your booking reference is <strong class="done-ref" data-done-ref></strong>. Our team will call or message you within one working day.</p>
+          <ol class="next-steps">
+            <li><b>01</b><div><strong>We'll talk</strong><span>A short call to understand your plans and answer questions.</span></div></li>
+            <li><b>02</b><div><strong>Your proposal</strong><span>Ideas, a plan and a personal quote, shared in your account.</span></div></li>
+            <li><b>03</b><div><strong>Secure your date</strong><span>Pay the deposit online by card when you're ready.</span></div></li>
+          </ol>
+          <div class="actions center">
+            <a class="button" href="/portal" data-done-portal>Track it in my account <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" data-done-whatsapp target="_blank" rel="noopener noreferrer">Send on WhatsApp too</a>
+          </div>
+          <div class="offline-actions" data-offline-actions hidden>
+            <p class="form-note">Choose how to send your request. Nothing is sent until you press send in the app that opens.</p>
+            <div class="actions center">
+              <a class="button" data-offline-whatsapp target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+              <a class="button button-ghost" data-offline-gmail target="_blank" rel="noopener noreferrer">Open a Gmail draft</a>
+              <a class="text-link" data-offline-mail>Use my email app</a>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="book-summary glass reveal d1" aria-labelledby="summary-title">
+        <p class="pkg-tier">Your event</p>
+        <h2 id="summary-title" class="summary-title" data-sum-title>Let's start with the occasion</h2>
+        <dl class="summary-list">
+          <div><dt>Date</dt><dd data-sum="date">—</dd></div>
+          <div><dt>Guests</dt><dd data-sum="guests">—</dd></div>
+          <div><dt>Area</dt><dd data-sum="area">—</dd></div>
+          <div><dt>Package</dt><dd data-sum="package">—</dd></div>
+          <div><dt>Services</dt><dd data-sum="services">—</dd></div>
+        </dl>
+        <div class="summary-note">
+          <strong>Your date is not held until the deposit is paid.</strong>
+          <span>After we agree your plan, you can pay a deposit by card in your account to secure the day.</span>
+        </div>
+        <p class="form-note">Prefer to talk? Call Seniru on <a href="tel:+94710710706" translate="no">071 071 0706</a> or <a href="https://wa.me/94710710706" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p>
+      </aside>
+    </div>
+  </section>
+</main>

@@ -1,8 +1,9 @@
 import * as THREE from "three";
-import { byId, photoSrc } from "../../public/js/photos.js";
+import { byId, photoSrc } from "../app/photos.js";
 import { Butterfly, PALETTES } from "./butterfly.js";
 import { PhotoCard, TextureQueue } from "./cards.js";
 import { createBeams, createBokeh, createColourClouds, createLanterns } from "./effects.js";
+import { Swarm } from "./swarm.js";
 
 const root = document.documentElement;
 const canvas = document.getElementById("scene-canvas");
@@ -110,6 +111,22 @@ function start() {
   let chapters = [];
 
   const debugNoCards = new URLSearchParams(location.search).has("nocards");
+  let swarm0 = null;
+  let swarmT0 = -1;
+  let released = !isHome || reduceMotion;
+  if (isHome && !reduceMotion) {
+    swarm0 = new Swarm({ count: lowPower ? 150 : 300, ambient: lowPower ? 8 : 16, quick: root.classList.contains("welcome-quick") });
+    scene.add(swarm0.mesh);
+    swarm0.init("/assets/brand/logo-mark.png").then(() => {
+      layoutSwarm();
+      root.classList.add("swarm-on");
+    });
+  }
+  window.addEventListener("de:welcome-release", () => {
+    released = true;
+    introStart = t;
+    if (swarm0 && !swarm0.released) swarm0.scatter(t - Math.max(swarmT0, 0));
+  });
   if (isHome) {
     heroButterfly = new Butterfly({ palette: PALETTES[0], scale: 1.25, seed: 0.37 });
     scene.add(heroButterfly.group);
@@ -214,8 +231,24 @@ function start() {
       c.mesh.scale.setScalar(L.portrait ? 0.7 : 1);
     });
     if (heroButterfly) heroButterfly.baseScale = isHome ? (L.portrait ? 0.82 : 1.25) : L.portrait ? 0.6 : 0.95;
+    layoutSwarm();
     measureDom();
     if (reduceMotion) render(0);
+  }
+
+  // The logo formation sits in the upper middle of the screen, above the welcome words.
+  function layoutSwarm() {
+    if (!swarm0 || !swarm0.points) return;
+    const D = 19; // camera distance during the welcome (see the intro dolly below)
+    const hh = D * Math.tan(THREE.MathUtils.degToRad(L.baseFov / 2));
+    const hw = hh * camera.aspect;
+    const center = new THREE.Vector3(0, (L.portrait ? 0.2 : 0.17) * hh, 0);
+    const width = Math.min(hw * 2 * (L.portrait ? 0.72 : 0.3), hh * 2 * 0.62 * (441 / 254));
+    camera.position.set(0, 0, D);
+    camera.lookAt(0, 0, D - 12);
+    camera.updateMatrixWorld();
+    swarm0.layout(center, width, camera);
+    if (swarmT0 < 0) swarmT0 = t;
   }
 
   function measureDom() {
@@ -261,6 +294,9 @@ function start() {
   }
 
   const raycaster = new THREE.Raycaster();
+  const pointer = { active: false, world: new THREE.Vector3() };
+  let pointerSeen = false;
+  window.addEventListener("pointermove", () => (pointerSeen = true), { once: true, passive: true });
   let hovered = null;
   if (isHome && heroEl) {
     heroEl.addEventListener("click", (e) => {
@@ -276,7 +312,7 @@ function start() {
   let camY = 0;
   let lastScroll = window.scrollY;
   let velocity = 0;
-  let introStart = -1;
+  let introStart = isHome && !reduceMotion ? Infinity : -1;
   let readySent = false;
   let frameTimes = [];
   const tmpV = new THREE.Vector3();
@@ -327,6 +363,7 @@ function start() {
 
     // intro progress
     if (introStart < 0) introStart = t;
+    if (!released && isHome) introStart = Infinity;
     const intro = reduceMotion || !isHome ? 1 : clamp((t - introStart - 0.25) / 2.8);
     const introE = easeInOut(intro);
 
@@ -415,7 +452,7 @@ function start() {
       }
       hb.group.scale.setScalar(hb.baseScale * (isHome ? 0.6 + 0.4 * easeOutCubic(intro) : 1));
       hb.opacity = isHome ? heroFade : clamp(1 - window.scrollY / (measure.vh * 1.1));
-      hb.group.visible = hb.opacity > 0.01;
+      hb.group.visible = hb.opacity > 0.01 && (!isHome || intro > 0);
     }
 
     // ----- hero photo orbit -----
@@ -501,6 +538,20 @@ function start() {
         b.opacity = swarmFade;
         b.group.visible = showTunnel && swarmFade > 0.01 && camZ - b.center.z < 60;
       }
+    }
+
+    // ----- welcome swarm -----
+    if (swarm0 && swarm0.ready && swarmT0 >= 0) {
+      const st = t - swarmT0;
+      pointer.active = !swarm0.released && Math.abs(mouse.tx) < 1 && pointerSeen;
+      if (pointer.active) {
+        raycaster.setFromCamera(ndc, camera);
+        const k = (swarm0.layoutInfo.center.z - raycaster.ray.origin.z) / raycaster.ray.direction.z;
+        pointer.world.copy(raycaster.ray.origin).addScaledVector(raycaster.ray.direction, k);
+      }
+      swarm0.opacity = heroFade;
+      swarm0.update(st, dt, camera, pointer);
+      swarm0.mesh.visible = heroFade > 0.01;
     }
 
     renderer.render(scene, camera);

@@ -1,0 +1,13 @@
+{
+  "name": "Dream Events",
+  "short_name": "Dream Events",
+  "description": "Concerts, festivals, corporate events and weddings in Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4fafc",
+  "theme_color": "#2c5683",
+  "icons": [
+    { "src": "/assets/brand/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

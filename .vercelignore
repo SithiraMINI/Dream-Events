@@ -1,2 +1,5 @@
 node_modules
-*.md
+/README.md
+/SETUP.md
+supabase
+scripts/serve.mjs
